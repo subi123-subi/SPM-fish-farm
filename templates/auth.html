@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-container glassmorphism">
+        <div class="auth-tabs">
+            <button class="tab-btn active" onclick="switchAuthTab('login-panel')">Log In</button>
+            <button class="tab-btn" onclick="switchAuthTab('signup-panel')">Create Account</button>
+        </div>
+
+        {% with messages = get_flashed_messages(category_filter=['verify_prompt']) %}
+          {% if messages %}
+            <div class="verification-simulation-box animate-pulse">
+                <h4><i class="fas fa-shield-halved"></i> Verification Firewall Active</h4>
+                <p>A secure enrollment token has been simulated for your email account.</p>
+                <form action="/auth" method="POST">
+                    <input type="hidden" name="action" value="verify">
+                    <button type="submit" class="verify-trigger-btn">Verify Account Now</button>
+                </form>
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <div id="login-panel" class="form-panel active">
+            <h3>Welcome Back</h3>
+            <form action="/auth" method="POST">
+                <input type="hidden" name="action" value="login">
+                <div class="input-group">
+                    <label>Email Access Node</label>
+                    <input type="email" name="email" placeholder="enter your registered email" required>
+                </div>
+                <div class="input-group">
+                    <label>Security Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="submit-auth-btn">Authorize Entry</button>
+            </form>
+        </div>
+
+        <div id="signup-panel" class="form-panel">
+            <h3>Enroll New Account</h3>
+            <form action="/auth" method="POST">
+                <input type="hidden" name="action" value="signup">
+                <div class="input-group">
+                    <label>Full Legal Name</label>
+                    <input type="text" name="fullname" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>Target Email Endpoint</label>
+                    <input type="email" name="email" placeholder="john@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Set Security Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="submit-auth-btn secondary">Register & Request Verification</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

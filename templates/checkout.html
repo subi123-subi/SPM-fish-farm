@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="checkout-wrapper">
+    <div class="checkout-grid max-container">
+        <div class="invoice-box glassmorphism">
+            <h2><i class="fas fa-file-invoice-dollar text-orange"></i> Live Invoice Details</h2>
+            <div id="invoice-items-hook"></div>
+            <div class="invoice-summary-row">
+                <h3>Total Order Price:</h3>
+                <span id="invoice-total" class="total-bold-accent">₹0.00</span>
+            </div>
+        </div>
+        
+        <div class="payment-box glassmorphism">
+            <h2>Secure Payment System</h2>
+            <p>Complete your purchase securely via Google Pay integration anchors below.</p>
+            
+            <div id="gpay-mock-anchor" onclick="triggerGpaySimulation()">
+                <div class="gpay-btn-face"><i class="fab fa-google"></i> Pay</div>
+            </div>
+            
+            <div id="payment-success-card" class="success-payment-card hidden">
+                <i class="fas fa-check-circle animated-scale"></i>
+                <h3>Transaction Success!</h3>
+                <p>Funds transferred securely via Google Pay Architecture.</p>
+                <button class="cta-pulse" onclick="clearCartAndHome()">Finalize & Clear Order</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

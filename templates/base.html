@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraMarine | Elite Aquaculture</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo d-flex align-items-center" style="gap: 12px; text-decoration: none;">
+    <img src="/static/image/logo.png" alt="AuraMarine Logo">
+    <span>AURA<span>MARINE</span></span>
+</a>
+            <div class="menu-toggle" id="mobile-toggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/#home">Home</a></li>
+                <li><a href="/#about">About Us</a></li>
+                <li><a href="/#catalog">Catalog</a></li>
+                <li><a href="#" onclick="toggleContactModal(event)">Contact Us</a></li>
+                {% if session.get('user_id') %}
+                    <li><a href="/checkout" class="cart-anchor"><i class="fas fa-shopping-cart"></i> Cart <span id="cart-counter">0</span></a></li>
+                    <li><span class="user-tag">Welcome, {{ session['username'] }}</span></li>
+                    <li><a href="/logout" class="auth-btn out">Logout</a></li>
+                {% else %}
+                    <li><a href="/auth" class="auth-btn">Sign In / Join</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container" id="flash-bus">
+          {% for category, message in messages %}
+            <div class="flash-alert {{ category }}" data-raw-msg="{{ message }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <div class="modal" id="contact-modal">
+        <div class="modal-backdrop" onclick="toggleContactModal(event)"></div>
+        <div class="modal-body glassmorphism animate-scale-up" style="max-width: 500px;">
+            <span class="close-modal-btn" onclick="toggleContactModal(event)">&times;</span>
+            <div class="contact-box-content">
+                <h2 style="margin-bottom: 10px; font-weight: 900; background: linear-gradient(90deg, var(--accent-orange), var(--primary-red)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fas fa-headset"></i> Establish Contact</h2>
+                <p style="color: var(--text-dim); margin-bottom: 25px; font-size: 0.95rem;">Have questions about our vault collection or custom setups? Drop us a signal below.</p>
+                
+                <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" id="contact-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Secure Email Endpoint</label>
+                        <input type="email" id="contact-email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Transmission Message</label>
+                        <textarea id="contact-message" rows="4" placeholder="Type your message here..." style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px; outline: none; resize: none; font-family: inherit;" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-auth-btn" style="margin-top: 10px;">Transmit Signal <i class="fas fa-paper-plane" style="margin-left: 5px;"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 AuraMarine Enterprise. Built uniquely for Next-Gen Portfolio presentation.</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

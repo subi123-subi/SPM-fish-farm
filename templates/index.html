@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-text animate-fade-in">
+        <h1>UNEARTH THE <span class="accent-glow">Rarest Premium</span> MARINE LIFE</h1>
+        <p>An elite, immersive collection curated exclusively for luxury aquarists.</p>
+        <a href="#catalog" class="cta-pulse">Explore Catalog</a>
+    </div>
+</section>
+<section id="about" class="about-section">
+    <div class="about-grid">
+        <div class="about-card">
+            <h2>Our Architectural Legacy</h2>
+            <p>At AuraMarine, we don't just supply marine life—we curate living underwater art. Operating out of pristine coastal ecosystems, our sustainable cultivation cycles produce resilient, structurally beautiful specimens that redefine aesthetic aquaculture standards globally.</p>
+        </div>
+        
+        <div class="about-card" style="border-radius: 20px; overflow: hidden; height: 350px; border: 1px solid var(--card-border);">
+            <img src="/static/image/farm.jpg" alt="AuraMarine Cultivation Farm" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--bezier-premium);">
+        </div>
+    </div>
+
+
+<section id="catalog" class="catalog-section">
+    <h2 class="section-title">The Vault Collection</h2>
+    
+    <div class="filter-hub-container">
+        <button class="filter-chip active" data-filter="all">All Vault Inventory (20)</button>
+        <button class="filter-chip" data-filter="exotic_reef">Exotic Reef</button>
+        <button class="filter-chip" data-filter="rare_luxury">Rare Luxury</button>
+        <button class="filter-chip" data-filter="glow_species">Glow Species</button>
+        <button class="filter-chip" data-filter="predators">Predators</button>
+    </div>
+
+    <div class="grid-container" id="fish-grid-hook">
+        {% for fish in products %}
+        <div class="fish-card mix" 
+             data-category="{{ fish.category }}" 
+             data-id="{{ fish.id }}" 
+             data-name="{{ fish.name }}" 
+             data-price="{{ fish.price }}" 
+             data-desc="{{ fish.description }}" 
+             data-scientific="{{ fish.scientific }}" 
+             data-img="{{ fish.image_url }}">
+            <div class="card-img-wrapper">
+                <img src="{{ fish.image_url }}" alt="{{ fish.name }}" onerror="this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=600'">
+                <div class="card-gradient-shield"></div>
+            </div>
+            <div class="card-body">
+                <span class="category-tag">{{ fish.category | replace('_', ' ') }}</span>
+                <h3>{{ fish.name }}</h3>
+                <p class="scientific">{{ fish.scientific }}</p>
+                <div class="card-footer">
+                    <span class="price">₹{{ "{:,.2f}".format(fish.price) }}</span>
+                    <button class="view-details-btn"><i class="fas fa-expand-alt"></i> Inspect</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="modal" id="inspector-modal">
+    <div class="modal-backdrop" onclick="closeInspector()"></div>
+    <div class="modal-body glassmorphism animate-scale-up">
+        <span class="close-modal-btn" onclick="closeInspector()">&times;</span>
+        <div class="modal-layout-grid">
+            <img id="modal-img" src="" alt="">
+            <div class="modal-info-pane">
+                <h2 id="modal-title"></h2>
+                <h5 id="modal-scientific"></h5>
+                <p id="modal-desc"></p>
+                <div class="action-row d-flex justify-content-between align-items-center mt-4">
+                    <span id="modal-price" class="price" style="font-size: 1.8rem; font-weight: 800; color: var(--neon-yellow);"></span>
+                    {% if session.get('user_id') %}
+                        <button class="buy-now-btn" onclick="executeAddToCart()"><i class="fas fa-shopping-basket"></i> Buy Now / Add to Cart</button>
+                    {% else %}
+                        <a href="/auth" class="buy-now-btn locked-notice" style="text-decoration: none;"><i class="fas fa-lock"></i> Sign In to Unlock Inventory</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
