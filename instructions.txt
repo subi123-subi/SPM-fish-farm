@@ -1,0 +1,13 @@
+===================================================
+ AURAMARINE QUICK-START RUNTIME INSTRUMENTS
+===================================================
+
+Step 1: Database Setup
+----------------------
+Open your MySQL 8.0 client prompt, copy all the code inside the 'database.sql' file, paste it directly into your MySQL window, and press Enter to load the 20 fish tables.
+
+Step 2: One-Click Launch Shortcut
+---------------------------------
+Double-click the 'run.bat' file inside this folder. 
+
+A terminal window will pop up, automatically install the required libraries, and boot the Flask server live. Once it says "Running on http://127.0.0.1:5000", open Google Chrome and go to that address!
